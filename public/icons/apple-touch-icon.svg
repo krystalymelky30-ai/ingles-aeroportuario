@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" fill="#0f172a"/>
+  <path d="M40 102c0-16 13-30 30-30h40c17 0 30 14 30 30v12a8 8 0 0 1-8 8h-8a13 13 0 1 1-26 0H82a13 13 0 1 1-26 0h-8a8 8 0 0 1-8-8v-12Z" fill="#38bdf8"/>
+  <path d="M58 72l11-20h42l11 20H58Z" fill="#e0f2fe"/>
+  <text x="90" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#f8fafc">EN</text>
+</svg>

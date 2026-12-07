@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#0f172a"/>
+  <circle cx="96" cy="96" r="68" fill="#0ea5e9" fill-opacity="0.16"/>
+  <path d="M44 108c0-18 14-32 32-32h40c18 0 32 14 32 32v14a8 8 0 0 1-8 8h-8a14 14 0 1 1-28 0H88a14 14 0 1 1-28 0h-8a8 8 0 0 1-8-8v-14Z" fill="#38bdf8"/>
+  <path d="M62 76 74 54h44l12 22H62Z" fill="#e0f2fe"/>
+  <circle cx="74" cy="128" r="9" fill="#0f172a"/>
+  <circle cx="118" cy="128" r="9" fill="#0f172a"/>
+  <text x="96" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#f8fafc">EN</text>
+</svg>
