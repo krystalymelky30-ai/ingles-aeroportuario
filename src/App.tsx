@@ -4,11 +4,13 @@ import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { stopSpeaking } from './services/speech';
 import type { PersistedState } from './types/state';
+import { AskHowToSayModal } from './components/AskHowToSayModal';
 import { BottomNav, type ActiveTab } from './components/BottomNav';
 import { Header } from './components/Header';
 import { InstallGuide } from './components/InstallGuide';
 import { LifelineSheet } from './components/LifelineSheet';
 import { SettingsModal } from './components/SettingsModal';
+import { TripGuideView } from './components/TripGuideView';
 import { UiContext, type UiApi } from './components/UiContext';
 
 function ComingSoon({ title }: { title: string }) {
@@ -30,6 +32,8 @@ function AppShell() {
   const [tab, setTab] = useState<ActiveTab>('trips');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [lifelinesOpen, setLifelinesOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchSeed, setSearchSeed] = useState('');
   const [installOpen, setInstallOpen] = useState(() => !settings.installGuideDismissed && !isStandalone);
 
   useEffect(() => {
@@ -51,13 +55,16 @@ function AppShell() {
   const ui = useMemo<UiApi>(
     () => ({
       openSettings: () => setSettingsOpen(true),
-      openSearch: () => {},
+      openSearch: (initial?: string) => {
+        setSearchSeed(initial ?? '');
+        setSearchOpen(true);
+      },
     }),
     [],
   );
 
   const views: Record<ActiveTab, ReactNode> = {
-    trips: <ComingSoon title="Viajes" />,
+    trips: <TripGuideView />,
     roleplay: <ComingSoon title="Simulador" />,
     nativeEar: <ComingSoon title="Oído Nativo" />,
     review: <ComingSoon title="Repaso" />,
@@ -87,6 +94,7 @@ function AppShell() {
         }}
       />
       <InstallGuide open={installOpen} onClose={closeInstall} />
+      <AskHowToSayModal open={searchOpen} onClose={() => setSearchOpen(false)} initialQuery={searchSeed} />
     </UiContext.Provider>
   );
 }
