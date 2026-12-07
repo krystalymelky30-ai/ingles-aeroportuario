@@ -1,20 +1,8 @@
-import type { EnglishVariant, PassengerReply, PhraseCard } from '../types/content';
+import type { PhraseCard } from '../types/content';
+import { reply, v } from './builders';
+import { MORE_PHRASES } from './phrasesMore';
 
-const v = (text: string, phoneticEs: string): EnglishVariant => ({ text, phoneticEs });
-
-function reply(
-  id: string,
-  intentEs: string,
-  formal: EnglishVariant,
-  native: EnglishVariant,
-  driverFollowUpEs: string,
-  driverFollowUpFormal: EnglishVariant,
-  driverFollowUpNative: EnglishVariant,
-): PassengerReply {
-  return { id, intentEs, formal, native, driverFollowUpEs, driverFollowUpFormal, driverFollowUpNative };
-}
-
-export const CURATED_PHRASES: PhraseCard[] = [
+const BASE_PHRASES: PhraseCard[] = [
   // ───────────── LLEGADA ─────────────
   {
     id: 'arr-greeting-welcome',
@@ -814,3 +802,6 @@ export const CURATED_PHRASES: PhraseCard[] = [
     ],
   },
 ];
+
+/** Catálogo completo: 24 tarjetas base + 24 de ampliación (phrasesMore.ts). */
+export const CURATED_PHRASES: PhraseCard[] = [...BASE_PHRASES, ...MORE_PHRASES];

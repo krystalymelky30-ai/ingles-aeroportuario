@@ -7,8 +7,8 @@ import type { CustomPhrase } from '../types/content';
 const custom: CustomPhrase = {
   id: 'custom-musica',
   source: 'custom',
-  spanish: '¿Quiere que ponga música?',
-  formal: { text: 'Would you like some music?', phoneticEs: '' },
+  spanish: '¿Quiere que ponga música de mariachi?',
+  formal: { text: 'Would you like some mariachi music?', phoneticEs: '' },
   createdAt: '2026-12-06T00:00:00.000Z',
 };
 
@@ -46,7 +46,7 @@ describe('searchPhrases', () => {
   it('finds lifelines and custom phrases', () => {
     const lifeline = searchPhrases('repetir despacio', corpus)[0];
     expect(lifeline).toMatchObject({ kind: 'lifeline', id: 'll-repeat-slowly' });
-    const own = searchPhrases('musica', corpus)[0];
+    const own = searchPhrases('mariachi', corpus)[0];
     expect(own).toMatchObject({ kind: 'custom', id: 'custom-musica' });
   });
 

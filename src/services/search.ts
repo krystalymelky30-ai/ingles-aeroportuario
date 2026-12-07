@@ -25,6 +25,13 @@ const STOPWORDS = new Set([
   'the', 'to', 'is', 'an', 'of', 'and', 'you', 'it', 'in', 'on', 'for', 'do',
 ]);
 
+// Palabras de pregunta muy comunes: cuentan poco para que no le ganen al sustantivo buscado ("baño", "maleta"...).
+const WEAK_WORDS = new Set([
+  'donde', 'esta', 'estan', 'hay', 'cual', 'cuando', 'quien', 'tiene', 'tienen', 'puede', 'puedo',
+  'where', 'what', 'how', 'are', 'can',
+]);
+const WEAK_WEIGHT = 0.4;
+
 const queryTokens = (normalized: string) =>
   normalized.split(' ').filter((t) => t.length >= 2 && !STOPWORDS.has(t));
 
@@ -131,7 +138,7 @@ function expandTerms(normalized: string, tokens: string[]): Term[] {
     if (!value || STOPWORDS.has(value)) return;
     terms.set(value, Math.max(terms.get(value) ?? 0, weight));
   };
-  tokens.forEach((t) => add(t, 1));
+  tokens.forEach((t) => add(t, WEAK_WORDS.has(t) ? WEAK_WEIGHT : 1));
   for (const group of NORMALIZED_GROUPS) {
     const hit = group.some((member) =>
       member.includes(' ')
@@ -162,6 +169,7 @@ export function searchPhrases(query: string, corpus: SearchCorpus): SearchResult
   const tokens = queryTokens(normalized);
   const terms = expandTerms(normalized, tokens.length ? tokens : [normalized]);
   if (!terms.length) return [];
+  const strongCount = tokens.filter((t) => !WEAK_WORDS.has(t)).length;
 
   const results: SearchResult[] = [];
   for (const item of getIndex(corpus)) {
@@ -176,7 +184,7 @@ export function searchPhrases(query: string, corpus: SearchCorpus): SearchResult
     if (score <= 0) continue;
     // Bonos: la frase completa aparece tal cual, y cubrir todas las palabras buscadas.
     if (normalized.length >= 4 && item.fields.some((f) => f.text.includes(normalized))) score += 5;
-    if (tokens.length > 1) score += (matchedDirect / tokens.length) * 2;
+    if (strongCount > 1) score += (matchedDirect / strongCount) * 2;
     results.push({ kind: item.kind, id: item.id, score: Math.round(score * 100) / 100 });
   }
   return results.sort((a, b) => b.score - a.score);

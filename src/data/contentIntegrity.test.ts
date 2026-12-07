@@ -44,8 +44,13 @@ describe('content integrity', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('has an initial catalog of at least 24 cards', () => {
-    expect(CURATED_PHRASES.length).toBeGreaterThanOrEqual(24);
+  it('has the full catalog of 45+ cards across the 4 modes', () => {
+    expect(CURATED_PHRASES.length).toBeGreaterThanOrEqual(45);
+    const count = (t: string) => CURATED_PHRASES.filter((c) => c.tripType === t).length;
+    expect(count('arrival')).toBeGreaterThanOrEqual(16);
+    expect(count('departure')).toBeGreaterThanOrEqual(12);
+    expect(count('emergency')).toBeGreaterThanOrEqual(11);
+    expect(count('numbers')).toBeGreaterThanOrEqual(9);
   });
 
   it('follows the spelling rules in every phoneticEs (-cher, -bol, c before a/o/u)', () => {
