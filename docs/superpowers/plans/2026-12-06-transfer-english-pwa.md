@@ -28,6 +28,16 @@
 4. **Offline state (`navigator.onLine === false`)** — mic practice, search dictation, and AI lookup controls must not render or fire network requests when offline (pinned in Task 6: `aiLookup.test.ts`, Task 8: `TripAndSearch.test.tsx`, Task 9: `RoleplayView.test.tsx`).
 5. **Tab switching / backgrounding (`visibilitychange`) during Continuous Listening Mode or TTS** — must cancel active speech synthesis, preserve playback index, release Screen Wake Lock, and show fallback notice when `navigator.wakeLock` is unavailable (pinned in Task 5: `wakeLock.test.ts`, Task 11: `ReviewView.test.tsx`).
 
+## Ajustes acordados (2026-12-06, después de revisar el plan)
+
+1. **Íconos PNG:** iPhone no acepta SVG como ícono de pantalla de inicio. Se usan `apple-touch-icon.png` (180), `icon-192.png` y `icon-512.png` (este último también como `maskable`), con fondo cuadrado completo.
+2. **Publicación (paso manual del usuario):** crear el repositorio en GitHub, conectarlo como `origin`, subir la rama `main` y en *Settings → Pages* elegir **Source: GitHub Actions**. Sin esto la app no llega al teléfono.
+3. **Prueba en teléfono real:** después de publicar, instalar en Android y iPhone, activar **modo avión** y comprobar catálogo, buscador, Salvavidas, simulador, audio en inglés y español ("Probar voces") y que el progreso se conserva.
+4. **Revisión de contenido a mitad del camino:** al terminar la Fase 1 (Tareas 1–8), el usuario revisa una muestra de tarjetas y pronunciaciones antes de escribir escenarios, Oído Nativo y ampliar a 48 tarjetas.
+5. **Orden:** la Tarea 6 (IA) se mantuvo en su lugar porque todo se ejecuta seguido; no retrasa la Fase 1.
+6. **Contenido inicial:** cada tarjeta lleva 2 respuestas del pasajero (el diseño pide 2–4), y la prueba de integridad lo exige.
+7. **Estado global:** `useAppState` es un contexto de React (`src/hooks/useAppState.tsx`) para que todas las pantallas compartan el mismo progreso.
+
 ---
 
 ## File Structure Overview
