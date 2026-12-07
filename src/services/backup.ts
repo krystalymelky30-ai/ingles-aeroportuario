@@ -29,6 +29,17 @@ export function parseBackupJson(raw: string): BackupParseResult {
   return { ok: false, errorEs: 'El archivo está incompleto o dañado. Tus datos actuales no se modificaron.' };
 }
 
+/** Lee un archivo como texto (con respaldo para navegadores sin File.text()). */
+export function readFileText(file: Blob): Promise<string> {
+  if (typeof file.text === 'function') return file.text();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result ?? ''));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(file);
+  });
+}
+
 /** Descarga el respaldo como archivo .json en el dispositivo. */
 export function downloadBackup(state: PersistedState): void {
   const blob = new Blob([exportStateToJson(state)], { type: 'application/json' });

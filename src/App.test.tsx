@@ -5,6 +5,6 @@ import { App } from './App';
 describe('App smoke test', () => {
   it('renders TransferEnglish header', () => {
     render(<App />);
-    expect(screen.getByText(/TransferEnglish/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'TransferEnglish' })).toBeInTheDocument();
   });
 });
