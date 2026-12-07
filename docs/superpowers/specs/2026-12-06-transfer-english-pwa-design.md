@@ -141,6 +141,10 @@ Todas las pronunciaciones del catálogo siguen estas reglas para mantener consis
 - **Vocal relajada (schwa) se aproxima con "a":** *about → abáut*, *the airport → di érport*.
 - **"w" inicial se escribe "u":** *water → uórer*, *where → uér*.
 - **La "t" suave entre vocales (inglés americano) se escribe "r":** *water → uórer*, *a lot of → alóra*.
+- **Terminación "-ture" se escribe "-cher":** *temperature → témpracher*, *picture → píkcher*.
+- **Terminación "-ble" se escribe "-bol":** *comfortable → cámfterbol*, *double → dábol*.
+- **Sonido /k/: "c" antes de a/o/u y "k" antes de e/i** (como en español, sin mezclar): *conditioning → candíshaning*, *correct → carékt*, *American → Américan*, *check → chek*, *keep → kíip*.
+- **"AC" se escribe "éi-síi".**
 
 ---
 

@@ -46,6 +46,19 @@ describe('content integrity', () => {
     expect(CURATED_PHRASES.length).toBeGreaterThanOrEqual(24);
   });
 
+  it('follows the spelling rules in every phoneticEs (-cher, -bol, c before a/o/u)', () => {
+    const all = [
+      ...CURATED_PHRASES.flatMap((c) => [
+        c.formal,
+        c.native,
+        ...c.passengerReplies.flatMap((r) => [r.formal, r.native, r.driverFollowUpFormal, r.driverFollowUpNative]),
+      ]),
+      ...LIFELINE_PHRASES.map((l) => l.english),
+    ].map((v) => v.phoneticEs);
+    const broken = all.filter((p) => /chur\b|bal\b|k[aouáóú]/i.test(p));
+    expect(broken).toEqual([]);
+  });
+
   it('covers every defined stage with at least one curated card', () => {
     for (const stage of STAGES) {
       const count = CURATED_PHRASES.filter((p) => p.stage === stage.id).length;

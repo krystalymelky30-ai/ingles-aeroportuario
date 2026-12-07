@@ -35,7 +35,7 @@ Responde SOLO con JSON con esta forma exacta:
   ]
 }
 Incluye exactamente 2 respuestas posibles del pasajero.
-Reglas de pronunciación (phoneticEs): tilde en la sílaba fuerte; "j" para la h inglesa (hotel → jotél); vocales largas dobles (see → síi); "th" sonora → "d" (the → da) y sorda → "t" (thank you → ténkiu); palabras que se pegan van juntas (going to → góna); vocal relajada → "a" (about → abáut); "w" inicial → "u" (water → uórer); t suave entre vocales → "r" (water → uórer).`;
+Reglas de pronunciación (phoneticEs): tilde en la sílaba fuerte; "j" para la h inglesa (hotel → jotél); vocales largas dobles (see → síi); "th" sonora → "d" (the → da) y sorda → "t" (thank you → ténkiu); palabras que se pegan van juntas (going to → góna); vocal relajada → "a" (about → abáut); "w" inicial → "u" (water → uórer); t suave entre vocales → "r" (water → uórer); "-ture" → "-cher" (temperature → témpracher); "-ble" → "-bol" (comfortable → cámfterbol); sonido /k/ con "c" antes de a/o/u y "k" antes de e/i (correct → carékt, keep → kíip).`;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');

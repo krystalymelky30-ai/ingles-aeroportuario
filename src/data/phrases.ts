@@ -97,7 +97,7 @@ export const CURATED_PHRASES: PhraseCard[] = [
       reply(
         'arr-luggage-help-r1',
         'Acepta la ayuda',
-        v("Thank you, that's very kind.", 'Ténk yúu, dats véri káind.'),
+        v("Thank you, that's very kind.", 'Ténk yúu, dats véri cáind.'),
         v('Thanks, man, appreciate it!', 'Ténks, man, aprííshieit it!'),
         'Con gusto. ¿Alguna es frágil?',
         v('My pleasure. Is any of them fragile?', 'Mái pléshar. Iz éni av dem frádyal?'),
@@ -121,9 +121,9 @@ export const CURATED_PHRASES: PhraseCard[] = [
     situationEs: 'Preguntar por el aire acondicionado',
     spanish: '¿Está bien la temperatura del aire acondicionado?',
     keywords: ['aire', 'clima', 'ac', 'frio', 'calor', 'temperatura', 'aire acondicionado'],
-    formal: v('Is the air conditioning temperature comfortable for you?', 'Iz di ér kandíshaning témprachur cámftarbal for yúu?'),
-    native: v('Is the AC okay? Too cold?', 'Iz di éi-sí oukéi? Túu cóuld?'),
-    culturalTipEs: 'En México decimos "clima", pero en inglés es "AC" (éi-sí). Nunca digas "climate".',
+    formal: v('Is the air conditioning temperature comfortable for you?', 'Iz di ér candíshaning témpracher cámfterbol for yúu?'),
+    native: v('Is the AC okay? Too cold?', 'Iz di éi-síi oukéi? Túu cóuld?'),
+    culturalTipEs: 'En México decimos "clima", pero en inglés es "AC" (éi-síi). Nunca digas "climate".',
     passengerReplies: [
       reply(
         'arr-comfort-ac-r1',
@@ -138,7 +138,7 @@ export const CURATED_PHRASES: PhraseCard[] = [
         'arr-comfort-ac-r2',
         'Tiene frío',
         v("It's a bit cold. Could you turn it down?", 'Its a bit cóuld. Cud yúu tern it dáun?'),
-        v('Kinda chilly back here.', 'Káinda chíli bak jíir.'),
+        v('Kinda chilly back here.', 'Cáinda chíli bak jíir.'),
         'Listo, lo bajo un poco.',
         v('Sure, I will turn it down a little.', 'Shur, ái uil tern it dáun a lírral.'),
         v('Got it, turning it down.', 'Gárit, térning it dáun.'),
@@ -219,7 +219,7 @@ export const CURATED_PHRASES: PhraseCard[] = [
     keywords: ['cenote', 'recomendacion', 'nadar', 'tour', 'que hacer', 'visitar', 'tips'],
     formal: v(
       'If you enjoy cenotes, I recommend Gran Cenote. It is very close to Tulum.',
-      'If yúu enyói senóutis, ái rekamend Gran Senóute. It iz véri clóus tu Tulúm.',
+      'If yúu enyói senóutis, ái recamend Gran Senóute. It iz véri clóus tu Tulúm.',
     ),
     native: v(
       "If you're into cenotes, check out Gran Cenote — it's super close to Tulum.",
@@ -330,11 +330,11 @@ export const CURATED_PHRASES: PhraseCard[] = [
       reply(
         'dep-flight-terminal-r1',
         'Dice la aerolínea',
-        v('We are flying with American Airlines.', 'Uí ar fláing uid Amérikan Érlains.'),
-        v('American.', 'Amérikan.'),
+        v('We are flying with American Airlines.', 'Uí ar fláing uid Américan Érlains.'),
+        v('American.', 'Américan.'),
         'Perfecto. ¿Me confirman la terminal en su pase de abordar?',
         v('Perfect. Could you confirm the terminal on your boarding pass?', 'Pérfect. Cud yúu confírm da términal on yor bórding pas?'),
-        v('Cool — can you double-check the terminal on your boarding pass?', 'Cúul — can yúu dábal-chek da términal on yor bórding pas?'),
+        v('Cool — can you double-check the terminal on your boarding pass?', 'Cúul — can yúu dábol-chek da términal on yor bórding pas?'),
       ),
       reply(
         'dep-flight-terminal-r2',
@@ -521,7 +521,7 @@ export const CURATED_PHRASES: PhraseCard[] = [
     situationEs: 'Parar en OXXO o cajero',
     spanish: '¿Quieren parar en un OXXO o en un cajero?',
     keywords: ['oxxo', 'tienda', 'cajero', 'atm', 'dinero', 'efectivo', 'parada', 'snacks'],
-    formal: v('Would you like to stop at a convenience store or an ATM?', 'Ud yúu láik tu stap at a kanvíniens stor or an éi-tí-ém?'),
+    formal: v('Would you like to stop at a convenience store or an ATM?', 'Ud yúu láik tu stap at a canvíniens stor or an éi-tí-ém?'),
     native: v('Wanna stop at an OXXO or an ATM?', 'Uána stap at an Óxo or an éi-tí-ém?'),
     culturalTipEs: 'Los turistas ya conocen el OXXO (lo dicen "óxo"). Recomienda cajeros dentro de tiendas o bancos: son más seguros.',
     passengerReplies: [
@@ -628,7 +628,7 @@ export const CURATED_PHRASES: PhraseCard[] = [
         'emg-motion-sickness-r1',
         'Se siente mal',
         v('I feel a little carsick. Could you stop, please?', 'Ái fíil a lírral cársik. Cud yúu stap, plíis?'),
-        v("I'm kinda carsick, can we pull over?", 'Áim káinda cársik, can uí pul óuvar?'),
+        v("I'm kinda carsick, can we pull over?", 'Áim cáinda cársik, can uí pul óuvar?'),
         'Claro, me orillo aquí. Tome agua y respire aire fresco.',
         v('Of course, I will pull over here. Please have some water and get some fresh air.', 'Av cors, ái uil pul óuvar jíir. Plíis jav sam uórer and get sam fresh ér.'),
         v('Sure, pulling over. Have some water and get some air.', 'Shur, púling óuvar. Jav sam uórer and get sam ér.'),
@@ -765,7 +765,7 @@ export const CURATED_PHRASES: PhraseCard[] = [
       reply(
         'num-flight-number-r1',
         'Confirma',
-        v("Yes, that's correct.", 'Yes, dats karékt.'),
+        v("Yes, that's correct.", 'Yes, dats carékt.'),
         v("Yep, that's the one.", 'Yep, dats da uán.'),
         'Perfecto, vamos para allá.',
         v('Perfect, we are heading there now.', 'Pérfect, uí ar jéding der náu.'),
@@ -778,7 +778,7 @@ export const CURATED_PHRASES: PhraseCard[] = [
         v('Nah, fourteen fifteen.', 'Na, fortíin fiftíin.'),
         'Gracias, déjeme revisar la terminal.',
         v('Thank you, let me check the terminal.', 'Ténk yúu, let mi chek da términal.'),
-        v('Thanks, lemme double-check the terminal.', 'Ténks, lémi dábal-chek da términal.'),
+        v('Thanks, lemme double-check the terminal.', 'Ténks, lémi dábol-chek da términal.'),
       ),
     ],
   },
