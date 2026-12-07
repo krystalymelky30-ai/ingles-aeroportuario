@@ -3,6 +3,7 @@ import { STAGES, STAGE_MAP } from './stages';
 import { CURATED_PHRASES } from './phrases';
 import { LIFELINE_PHRASES } from './lifelines';
 import { ROLEPLAY_SCENARIOS } from './roleplays';
+import { NATIVE_EAR_DRILLS } from './nativeEar';
 
 describe('content integrity', () => {
   it('ensures unique IDs across curated phrases and lifelines', () => {
@@ -58,6 +59,7 @@ describe('content integrity', () => {
       ...ROLEPLAY_SCENARIOS.flatMap((sc) =>
         Object.values(sc.nodes).flatMap((n) => [n.passengerFormal, n.passengerNative, ...n.options.map((o) => o.english)]),
       ),
+      ...NATIVE_EAR_DRILLS.flatMap((d) => [d.exampleFormal, d.exampleNative, { text: d.nativeChunk, phoneticEs: d.phoneticEs }]),
     ].map((v) => v.phoneticEs);
     const broken = all.filter((p) => /chur\b|bal\b|k[aouáóú]/i.test(p));
     expect(broken).toEqual([]);
@@ -120,6 +122,20 @@ describe('content integrity', () => {
       }
       expect(reachesEnding, `${scenario.id} reaches an ending`).toBe(true);
       expect(seen.size, `${scenario.id} has no unreachable nodes`).toBe(Object.keys(scenario.nodes).length);
+    }
+  });
+
+  it('has 15+ Native Ear drills with valid quizzes', () => {
+    expect(NATIVE_EAR_DRILLS.length).toBeGreaterThanOrEqual(15);
+    expect(new Set(NATIVE_EAR_DRILLS.map((d) => d.id)).size).toBe(NATIVE_EAR_DRILLS.length);
+    expect(NATIVE_EAR_DRILLS.some((d) => d.category === 'numbers')).toBe(true);
+    for (const d of NATIVE_EAR_DRILLS) {
+      expect(d.phoneticEs.trim(), d.id).not.toBe('');
+      expect(d.exampleFormal.phoneticEs.trim(), d.id).not.toBe('');
+      expect(d.exampleNative.phoneticEs.trim(), d.id).not.toBe('');
+      expect(d.quizOptionsEs.length, d.id).toBeGreaterThanOrEqual(2);
+      expect(d.correctQuizIndex, d.id).toBeGreaterThanOrEqual(0);
+      expect(d.correctQuizIndex, d.id).toBeLessThan(d.quizOptionsEs.length);
     }
   });
 });

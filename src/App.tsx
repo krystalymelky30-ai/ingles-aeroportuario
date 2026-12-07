@@ -9,6 +9,7 @@ import { BottomNav, type ActiveTab } from './components/BottomNav';
 import { Header } from './components/Header';
 import { InstallGuide } from './components/InstallGuide';
 import { LifelineSheet } from './components/LifelineSheet';
+import { NativeEarView } from './components/NativeEarView';
 import { RoleplayView } from './components/RoleplayView';
 import { SettingsModal } from './components/SettingsModal';
 import { TripGuideView } from './components/TripGuideView';
@@ -67,7 +68,7 @@ function AppShell() {
   const views: Record<ActiveTab, ReactNode> = {
     trips: <TripGuideView />,
     roleplay: <RoleplayView />,
-    nativeEar: <ComingSoon title="Oído Nativo" />,
+    nativeEar: <NativeEarView />,
     review: <ComingSoon title="Repaso" />,
   };
 
