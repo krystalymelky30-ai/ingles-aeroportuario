@@ -80,7 +80,7 @@ export function PhraseCard({ phrase, onDelete }: PhraseCardProps) {
   const title = phrase.situationEs || (custom ? 'Frase propia' : '');
 
   return (
-    <article className="surface p-3 flex flex-col gap-3" aria-label={title || phrase.spanish}>
+    <article className="surface p-3 flex flex-col gap-3" aria-label={phrase.situationEs || phrase.spanish}>
       <header className="flex items-start gap-2">
         <div className="flex-1 min-w-0">
           <h3 className="font-bold leading-tight">{title}</h3>

@@ -10,21 +10,11 @@ import { Header } from './components/Header';
 import { InstallGuide } from './components/InstallGuide';
 import { LifelineSheet } from './components/LifelineSheet';
 import { NativeEarView } from './components/NativeEarView';
+import { ReviewView } from './components/ReviewView';
 import { RoleplayView } from './components/RoleplayView';
 import { SettingsModal } from './components/SettingsModal';
 import { TripGuideView } from './components/TripGuideView';
 import { UiContext, type UiApi } from './components/UiContext';
-
-function ComingSoon({ title }: { title: string }) {
-  return (
-    <div className="surface p-6 text-center">
-      <p className="text-lg font-bold">{title}</p>
-      <p className="mt-1" style={{ color: 'var(--text-muted)' }}>
-        Próximamente.
-      </p>
-    </div>
-  );
-}
 
 function AppShell() {
   const { state, updateSettings } = useAppState();
@@ -69,7 +59,7 @@ function AppShell() {
     trips: <TripGuideView />,
     roleplay: <RoleplayView />,
     nativeEar: <NativeEarView />,
-    review: <ComingSoon title="Repaso" />,
+    review: <ReviewView />,
   };
 
   return (
