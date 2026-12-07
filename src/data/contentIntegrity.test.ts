@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { STAGES, STAGE_MAP } from './stages';
 import { CURATED_PHRASES } from './phrases';
 import { LIFELINE_PHRASES } from './lifelines';
+import { ROLEPLAY_SCENARIOS } from './roleplays';
 
 describe('content integrity', () => {
   it('ensures unique IDs across curated phrases and lifelines', () => {
@@ -54,6 +55,9 @@ describe('content integrity', () => {
         ...c.passengerReplies.flatMap((r) => [r.formal, r.native, r.driverFollowUpFormal, r.driverFollowUpNative]),
       ]),
       ...LIFELINE_PHRASES.map((l) => l.english),
+      ...ROLEPLAY_SCENARIOS.flatMap((sc) =>
+        Object.values(sc.nodes).flatMap((n) => [n.passengerFormal, n.passengerNative, ...n.options.map((o) => o.english)]),
+      ),
     ].map((v) => v.phoneticEs);
     const broken = all.filter((p) => /chur\b|bal\b|k[aouáóú]/i.test(p));
     expect(broken).toEqual([]);
@@ -73,6 +77,49 @@ describe('content integrity', () => {
       expect(item.english.text.trim().length).toBeGreaterThan(0);
       expect(item.english.phoneticEs.trim().length).toBeGreaterThan(0);
       expect(item.whenToUseEs.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('has 5 roleplay scenarios with valid, reachable branching', () => {
+    expect(ROLEPLAY_SCENARIOS).toHaveLength(5);
+    expect(new Set(ROLEPLAY_SCENARIOS.map((s) => s.id)).size).toBe(5);
+    for (const scenario of ROLEPLAY_SCENARIOS) {
+      expect(scenario.nodes[scenario.startNodeId], `${scenario.id} start`).toBeDefined();
+      for (const [key, n] of Object.entries(scenario.nodes)) {
+        expect(n.id).toBe(key);
+        for (const variant of [n.passengerFormal, n.passengerNative]) {
+          expect(variant.text.trim()).not.toBe('');
+          expect(variant.phoneticEs.trim()).not.toBe('');
+        }
+        if (n.isEnding) {
+          expect(n.options).toEqual([]);
+        } else {
+          expect(n.options.length, `${scenario.id}/${n.id} options`).toBeGreaterThanOrEqual(2);
+          expect(n.options.some((o) => o.register === 'formal')).toBe(true);
+          expect(n.options.some((o) => o.register === 'native')).toBe(true);
+        }
+        for (const o of n.options) {
+          expect(scenario.nodes[o.nextNodeId], `${scenario.id}/${n.id}/${o.id} → ${o.nextNodeId}`).toBeDefined();
+          expect(o.english.phoneticEs.trim()).not.toBe('');
+          expect(o.feedbackEs.trim()).not.toBe('');
+        }
+      }
+      // BFS: desde el inicio se llega a un final.
+      const seen = new Set<string>([scenario.startNodeId]);
+      const queue = [scenario.startNodeId];
+      let reachesEnding = false;
+      while (queue.length) {
+        const current = scenario.nodes[queue.shift()!];
+        if (current.isEnding) reachesEnding = true;
+        for (const o of current.options) {
+          if (!seen.has(o.nextNodeId)) {
+            seen.add(o.nextNodeId);
+            queue.push(o.nextNodeId);
+          }
+        }
+      }
+      expect(reachesEnding, `${scenario.id} reaches an ending`).toBe(true);
+      expect(seen.size, `${scenario.id} has no unreachable nodes`).toBe(Object.keys(scenario.nodes).length);
     }
   });
 });
