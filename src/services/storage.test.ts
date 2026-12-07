@@ -63,5 +63,6 @@ describe('storage', () => {
       throw new DOMException('full', 'QuotaExceededError');
     });
     expect(saveState(sample)).toBe(false);
+    vi.restoreAllMocks();
   });
 });

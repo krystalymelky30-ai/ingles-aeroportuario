@@ -2,8 +2,9 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
-// Node 25+ expone su propio `localStorage` global (sin archivo = no funcional), que tapa el de jsdom.
-// En pruebas usamos un almacenamiento en memoria equivalente.
+// Node 25+ expone su propio `localStorage` global (sin archivo = no funcional), que tapa el de jsdom,
+// y el de jsdom no deja espiar `setItem`. En pruebas usamos siempre un almacenamiento en memoria
+// para que todo se comporte igual en la Mac (Node 26) y en GitHub Actions (Node 22).
 class MemoryStorage implements Storage {
   private data = new Map<string, string>();
   get length() {
@@ -26,7 +27,7 @@ class MemoryStorage implements Storage {
   }
 }
 
-if (typeof globalThis.localStorage?.clear !== 'function') {
+{
   const storage = new MemoryStorage();
   Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true, writable: true });
   Object.defineProperty(window, 'localStorage', { value: storage, configurable: true, writable: true });
